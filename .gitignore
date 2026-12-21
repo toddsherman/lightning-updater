@@ -1,0 +1,15 @@
+.DS_Store
+.work/
+.build/
+dist/
+*.app/
+__pycache__/
+# Manufacturer files are fetched from the original source during a local build.
+*.bin
+*.enc
+*.rar
+*.exe
+*.dll
+*.zip
+*.dmg
+Resources/.download-*
