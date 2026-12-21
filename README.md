@@ -1,10 +1,20 @@
 # Lightning Updater for Mac
 
-A native SwiftUI app for updating the **40MAX × AIT TOY Lightning foam dart blaster** over its own Wi-Fi. [Read the story on todd.sh](https://todd.sh/blaster).
+My kids and I love the [AIT TOY × 40MAX Lightning Brushless Flywheel Blaster](https://40max-airsoft.com/products/lightning-brushless-flywheel-foam-dart-blaster?variant=48357414731981). We wanted the latest firmware so we could dial down the speed of the foam darts.
 
-**One confirmed hardware update from 9.0.6 to 9.0.8.** The same Lightning reported `0.9.0.6` before installation and `0.9.0.8` afterward. Other hardware revisions and starting versions remain unverified. This is an independent project. An interrupted or incompatible update could leave the blaster unusable.
+Turns out 40MAX only had a Windows updater. I’m on a Mac, so we reverse engineered the Windows app and built our own in Swift. If you’re on a Mac and want to update your Lightning, this is for you.
+
+[Build it on your Mac](#build-on-your-mac) · [Read the post on todd.sh](https://todd.sh/blaster)
 
 ![Lightning Updater showing a device on 9.0.6 with 9.0.8 available](Docs/lightning-updater.png)
+
+## How it works
+
+The Lightning creates its own Wi-Fi network. We used Codex to trace how the Windows updater formats its messages, then implemented that exchange in Swift. With the same test inputs, [all 269 outgoing messages](Tests/README.md) matched byte for byte.
+
+Once you join the Lightning’s Wi-Fi, **Check Version** asks the blaster which firmware it’s running. If you confirm an install, the app sends the original firmware in numbered blocks of up to 512 bytes. It waits for a matching reply after each block, sends the final checksum and checks the running version again after restart.
+
+**We updated one Lightning from 9.0.6 to 9.0.8.** Other hardware revisions and starting versions remain unverified. You choose the speed on the blaster itself, as shown in [40MAX’s guide to the four speed settings](https://40max-airsoft.com/blogs/news/lightning-brushless-flywheel-foam-dart-blaster-v9-0-5-firmware-upgrade-full-auto-mode-is-here).
 
 ## Build on your Mac
 
@@ -22,6 +32,8 @@ The build downloads the original firmware straight from the [AIT TOY 9.0.8 folde
 On launch the app checks the [manufacturer’s firmware and tools folder](https://drive.google.com/drive/folders/1Y5qVu60JqbQBGBqzoPEOXsUU0fLGA-5B). You can refresh with the circular arrow. Newer releases appear as links. This build only installs 9.0.8, and installation works offline.
 
 ## First use
+
+Check your model before installing. An interrupted or incompatible update could leave the blaster unusable.
 
 1. Start with one fully charged Lightning. Unload it, remove the magazine, engage the safety and keep it pointed in a safe direction. Leave the other units off.
 2. Power it on. On your Mac, use **Wi-Fi Settings…** to join its network. The [40MAX guide](https://40max-airsoft.com/blogs/news/lightning-brushless-flywheel-foam-dart-blaster-v9-0-5-firmware-upgrade-full-auto-mode-is-here) lists the network as `lightning-xxxxxx` and the password as `lightningtech`. The suffix varies by device. The network may have no internet access.
